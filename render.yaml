@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: service-market-client
+    name: pestcontrol_client
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
