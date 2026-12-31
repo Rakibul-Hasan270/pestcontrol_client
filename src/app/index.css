@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+html,
+body,
+#root {
+    background-color: #fff;
+}
+
+body,
+#root {
+    min-height: 100vh;
+}
+
+.auth-form-input:-webkit-autofill,
+.auth-form-input:-webkit-autofill:hover,
+.auth-form-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+    -webkit-text-fill-color: #1e293b !important;
+    caret-color: #1e293b;
+}
+
+.swal2-container.auth-conflict-swal-container {
+    z-index: 10001 !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@keyframes payment-method-shake {
+    0%, 100% { transform: translateX(0); }
+    25%, 75% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+}
+
+.animate-payment-method-shake {
+    animation: payment-method-shake 0.35s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-payment-method-shake {
+        animation: none;
+    }
+}
