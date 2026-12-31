@@ -1,16 +1,25 @@
-# React + Vite
+# Deploy the client to Render
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The client is a Vite single-page app. `render.yaml` builds it as a Render
+Static Site and rewrites app routes to `index.html`, so deep links work.
 
-Currently, two official plugins are available:
+1. Push the client project to GitHub. In Render, choose **New → Blueprint** and
+   connect its repository. If the repository contains only the client project,
+   set Blueprint Path to `render.yaml`. If using the combined repository, set
+   Blueprint Path to `client/render.yaml` and add `rootDir: client` under the
+   service in this file.
+2. Provide the environment variables requested by the Blueprint. Set
+   `VITE_BACKEND_API_URL` to the Render API URL followed by `/api/v1`, for
+   example `https://service-market-api.onrender.com/api/v1`. Add the Firebase,
+   Google Maps, and image-hosting values if those features are used.
+3. After the site deploys, set the Render API's `CLIENT_URL` to the client
+   service origin (for example `https://service-market-client.onrender.com`),
+   without a trailing slash, then redeploy the API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Vite embeds `VITE_*` values in the browser bundle. Do not put private
+credentials in client variables; keep API secrets in the API service's
+environment settings.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+For local development, create `.env` from `.env.example`, set
+`VITE_BACKEND_API_URL` to `http://localhost:3000/api/v1`, then run `npm install`
+and `npm run dev` from the client project directory.
