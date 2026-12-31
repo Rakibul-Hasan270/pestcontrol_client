@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: pestcontrol_client
+    name: pestcontrol
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
